@@ -120,11 +120,14 @@ export default function AzGauntlet() {
                 { deadlinePassed ? 
                     <>
                         <p className="my-4">
-                            {awards.length} awards, {azData.filter(y => y.type === 'letter').map(x => x.games_played).flat().filter(y => y && y.length).length} games. You picked the winners. Stay tuned for the results.
+                            {awards.length} awards, {azData.filter(y => y.type === 'letter').map(x => x.games_played).flat().filter(y => y && y.length).length} games. You picked the winners. Check out the results.
                         </p>
                         <span className="mt-4 uppercase font-bold tracking-[2px] text-sm" style={{ color: 'var(--dark-cream)' }}>
                             Voting has closed.
                         </span>
+                        <Link href="/az-gauntlet/awards" className="twitch-btn !w-auto mr-auto mt-4">
+                            See the winners
+                        </Link>
                     </>
                 : 
                     <>
