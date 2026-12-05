@@ -156,7 +156,7 @@ export default function AzGauntlet() {
                         today={today}
                     />
 
-                    <TwitchPlayer reportLive={(status) => { setTwitchLive(status); }} />
+                    <TwitchPlayer channelName="hollyngrade" reportLive={(status) => { setTwitchLive(status); }} />
                 </div>
             </BentoBoxCompartment>
 

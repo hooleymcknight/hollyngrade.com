@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Script from 'next/script';
 
 type TwitchPlayerProps = {
+    channelName: string;
     reportLive?: (status: boolean) => void;
 }
 
@@ -14,13 +15,13 @@ const resizePlayer = () => {
     (iframe as HTMLIFrameElement).height = String(Number(playerWidth[0]) * 9 / 16);
 }
 
-export default function TwitchPlayer ({reportLive}: TwitchPlayerProps) {
+export default function TwitchPlayer ({ channelName, reportLive}: TwitchPlayerProps) {
     const initPlayer = (Twitch: Window["Twitch"]) => {
         if (!document.querySelectorAll('#twitch-player *').length && Twitch) {
             const hgTwitch = new Twitch.Player('twitch-player', {
                 width: '100%',
                 height: 400,
-                channel: 'hollyngrade',
+                channel: channelName,
                 muted: true,
                 layout: 'video',
                 parent: ['hollyngrade.com']
