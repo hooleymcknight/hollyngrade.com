@@ -34,7 +34,7 @@ export default function Home() {
                 <div id="twitch-offline">
                     <h2 className="text-[color:var(--faded-white)] mt-4">Offline right now</h2>
                 </div>
-                 reportLive={(status) => {setTwitchLive(status)}} />
+                <TwitchPlayer channelName="hollyngrade" reportLive={(status) => {setTwitchLive(status)}} />
                 <Link href="https://twitch.tv/hollyngrade"
                     className={"text-[color:var(--faded-white)] font-[family-name:var(--font-bricolage)] font-bold " +
                         "rounded-4xl border border-[var(--faded-white)] border-1px " + 
