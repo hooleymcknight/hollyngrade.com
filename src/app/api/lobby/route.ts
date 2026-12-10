@@ -15,9 +15,14 @@ export async function GET(req: Request) {
     const action = p.get("action");
     const user = cleanName(p.get("user"));
     const target = cleanName(p.get("target"));
-    const isMod = p.get("mod") === "1";
-    if ((action === "remove" || action === "clear") && !isMod) {
-        return say("Mods only hollyngSmileybutt");
+    try {
+        const isMod = p.get("mod") === "1" || p.get('badges')?.includes('broadcaster');
+        if ((action === "remove" || action === "clear") && !isMod) {
+            return say("Mods only hollyngSmileybutt");
+        }
+    }
+    catch (error) {
+        console.log(error);
     }
 
     const lobby = await store.load();
