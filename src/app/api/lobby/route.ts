@@ -17,7 +17,7 @@ export async function GET(req: Request) {
     const target = cleanName(p.get("target"));
 
     console.log('get request:', p);
-    console.log(p.get('badges'))
+    console.log(p.get('mod'))
     console.log(user);
 
     const isMod = p.get("mod") === "1"; //  || p.get('badges')?.includes('broadcaster')
