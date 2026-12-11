@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import type { Metadata, Viewport } from "next";
 import "./booth.css";
 
 // ---------- Props ----------
@@ -23,6 +24,27 @@ export interface BoothPromoProps {
     donateUrl?: string;
     donateText?: string;
     navLinkText?: string;
+}
+
+export const metadata: Metadata = {
+    metadataBase: new URL("https://hollyngrade.com"),
+    title: "Help Booth",
+    description: "Booth has had to have a possibly dangerous melanoma removed. Donate to help cover surgery costs.",
+    openGraph: {
+        "type": "website",
+        title: "Help Booth",
+        description: "Booth has had to have a possibly dangerous melanoma removed. Donate to help cover surgery costs.",
+        images: [{ url: "/booth/Booth_Discord_Embed.png", width: 1600, height: 800, alt: "Booth, an orange cat, with the surgery fund total: $3,400" }],
+        url: "https://hollyngrade.com.com/booth",
+    },
+    twitter: {
+        card: "summary_large_image",
+        images: ["https://hollyngrade.com/booth/Booth/Discord_Embed.png"],
+    },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#a855f7",
 }
 
 // ---------- Component ----------
