@@ -22,6 +22,10 @@ html.booth .nav-links-container ul li:not(.booth-page-nav) {
         var(--bp-page-bg); */
     font-family: Inter, system-ui, sans-serif;
     color: #ffffff;
+    max-width: var(--max-page-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
 }
 
 /* ---------- Top bar ---------- */

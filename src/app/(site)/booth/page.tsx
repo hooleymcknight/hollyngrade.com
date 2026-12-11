@@ -85,13 +85,13 @@ export function BoothPromo({
 
                     <div className="booth-promo__button-row">
                         <a
-                            href={twitchUrl}
+                            href={twitchUrl} target="_blank"
                             className="booth-promo__button booth-promo__button--primary"
                         >
                             {twitchText}
                         </a>
                         <a
-                            href={donateUrl}
+                            href={donateUrl} target="_blank"
                             className="booth-promo__button booth-promo__button--secondary"
                         >
                             {donateText}
