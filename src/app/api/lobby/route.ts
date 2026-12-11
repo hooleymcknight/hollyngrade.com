@@ -16,15 +16,18 @@ export async function GET(req: Request) {
     const user = cleanName(p.get("user"));
     const target = cleanName(p.get("target"));
 
-    console.log('1730')
+    // The access level:
+    // 100 everyone
+    // 250 subscriber
+    // 300 regular
+    // 400 VIP
+    // 500 moderator
+    // 1000 super moderator
+    // 1500 broadcaster
 
-    console.log('get request:', p);
-    console.log('get mod!', p.get('mod'))
-    console.log(user);
-
-    const isMod = p.get("mod") === "1"; //  || p.get('badges')?.includes('broadcaster')
+    const isMod = p.get("mod") === "1"; // Number(p.get("level")) >= 500;
     if ((action === "remove" || action === "clear") && !isMod) {
-        return say("Mods only hollyngSmileybutt");
+        return say("Mods onlyyyy");
     }
 
     const lobby = await store.load();
@@ -33,7 +36,7 @@ export async function GET(req: Request) {
 
     switch (action) {
         case "join": {
-            if (!user) return say("Missing name videovPAlN");
+            if (!user) return say("Missing name, oof");
             if (i !== -1) return say(`@${user} you're already in the ${lobbyTitle} lobby. If you need to bail: !lobby leave`);
             if (lobby.length >= maxLobbyCt) {
                 return say(`@${user} the ${lobbyTitle} lobby is full (${count()}).`);
