@@ -39,6 +39,32 @@ body {
     background-attachment: fixed;
 }
 
+html.booth {
+    --bp-page-bg: #0a0612;
+    --bp-glass: rgba(14, 8, 26, 0.78);
+    --bp-soft-glass: rgba(255, 255, 255, 0.05);
+    --bp-border: rgba(255, 255, 255, 0.12);
+    --bp-purple: #a855f7;
+    --bp-blue: #6b8cf5;
+    --bp-purple-text: #b57bff;
+    --bp-blue-text: #8fa8ff;
+    --bp-body: #e4e0ee;
+    --bp-muted: #b9b2cc;
+    --bp-muted-text: #c9c3d9;
+    --bp-ink: #0d0820;
+    --bp-gradient: linear-gradient(135deg, var(--bp-purple), var(--bp-blue));
+}
+
+.purple-fuzzy,
+.booth body {
+    background-color: var(--bp-page-bg);
+    background-image: 
+        radial-gradient(900px 700px at 8% 0%, #a855f761, #a855f700 70%),
+        radial-gradient(1000px 800px at 100% 100%, #608cff57, #608cff00 70%);
+    background-size: 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
 /** TEXT **/
 
 h1 {

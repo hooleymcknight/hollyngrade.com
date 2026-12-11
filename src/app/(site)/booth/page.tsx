@@ -1,0 +1,130 @@
+import type { ReactElement } from "react";
+import "./booth.css";
+
+// ---------- Props ----------
+export interface BoothPromoProps {
+    photoSrc: string;
+    photoAlt?: string;
+    eyebrow?: string;
+    headingLead?: string;
+    headingName?: string;
+    subheading?: string;
+    story?: string;
+    fundLabel?: string;
+    fundAmount?: string;
+    surgeryLabel?: string;
+    surgeryDate?: string;
+    streamLabel?: string;
+    streamDate?: string;
+    streamTime?: string;
+    siteName?: string;
+    twitchUrl?: string;
+    twitchText?: string;
+    donateUrl?: string;
+    donateText?: string;
+    navLinkText?: string;
+}
+
+// ---------- Component ----------
+export function BoothPromo({
+    photoSrc = "./booth/images/booth_1920x1080_color-overlay.jpg",
+    photoAlt = "Booth, a fluffy orange and white cat, resting on the carpet",
+    eyebrow = "Fundraiser stream",
+    headingLead = "Help",
+    headingName = "Booth",
+    subheading = "Surgery fundraiser",
+    story = "Booth, my 10 y/o baby boo boo (cat), has melanoma. We caught it early and his prognosis is good, he just needs surgery. I was laid off in October and can't cover it alone.",
+    fundLabel = "Surgery fund",
+    fundAmount = "$3,400",
+    surgeryLabel = "Surgery day",
+    surgeryDate = "Fri, Dec 11",
+    streamLabel = "Stream · all day",
+    streamDate = "Thu, Dec 10",
+    streamTime = "11 AM PST",
+    siteName = "hollyngrade",
+    twitchUrl = "https://twitch.tv/hollyngrade",
+    twitchText = "Watch live on Twitch",
+    donateUrl = "https://streamelements.com/hollyngrade/tip",
+    donateText = "Donate to Booth",
+    navLinkText = "twitch.tv/hollyngrade",
+}: BoothPromoProps): ReactElement {
+    return (
+        <div className="booth-promo">
+            {/* Top bar */}
+            {/* <div className="booth-promo__nav">
+                <div className="booth-promo__brand">{siteName}</div>
+                <div className="booth-promo__nav-link">{navLinkText}</div>
+            </div> */}
+
+            <div className="booth-promo__main">
+                {/* Left card */}
+                <div className="booth-promo__hero">
+                    <div className="booth-promo__title-group">
+                        <div className="booth-promo__eyebrow">{eyebrow}</div>
+                        <div className="booth-promo__heading">
+                            {headingLead} <span className="booth-promo__heading-name">{headingName}</span>
+                        </div>
+                        <div className="booth-promo__subheading">{subheading}</div>
+                    </div>
+
+                    <div className="booth-promo__story">{story}</div>
+
+                    <div className="booth-promo__info-row">
+                        <div className="booth-promo__info-card">
+                            <div className="booth-promo__info-label">{surgeryLabel}</div>
+                            <div className="booth-promo__info-value">{surgeryDate}</div>
+                        </div>
+                        <div className="booth-promo__info-card">
+                            <div className="booth-promo__info-label">{streamLabel}</div>
+                            <div className="booth-promo__info-value-row">
+                                <div className="booth-promo__info-value">{streamDate}</div>
+                                <div className="booth-promo__info-time">{streamTime}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="booth-promo__button-row">
+                        <a
+                            href={twitchUrl}
+                            className="booth-promo__button booth-promo__button--primary"
+                        >
+                            {twitchText}
+                        </a>
+                        <a
+                            href={donateUrl}
+                            className="booth-promo__button booth-promo__button--secondary"
+                        >
+                            {donateText}
+                        </a>
+                    </div>
+                </div>
+
+                {/* Right photo card */}
+                <div className="booth-promo__photo-card">
+                    <img src={photoSrc} alt={photoAlt} className="booth-promo__photo" />
+                    <div className="booth-promo__photo-tint" />
+                    <div className="booth-promo__fund">
+                        <div className="booth-promo__fund-label">{fundLabel}</div>
+                        <div className="booth-promo__fund-amount">{fundAmount}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default BoothPromo;
+
+/*
+  Usage:
+
+    import BoothPromo from "./BoothPromo";
+    import boothPhoto from "./booth.jpg";
+
+    <BoothPromo photoSrc={boothPhoto} />
+
+  Needs Inter loaded once in your app, e.g. in index.html:
+
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
+*/
