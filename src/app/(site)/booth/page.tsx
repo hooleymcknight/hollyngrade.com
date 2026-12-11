@@ -34,12 +34,12 @@ export const metadata: Metadata = {
         "type": "website",
         title: "Help Booth",
         description: "Booth has had to have a possibly dangerous melanoma removed. Donate to help cover surgery costs.",
-        images: [{ url: "/booth/Booth_Discord_Embed.png", width: 1600, height: 800, alt: "Booth, an orange cat, with the surgery fund total: $3,400" }],
+        images: [{ url: "https://hollyngrade.com/booth/Booth_Discord_Embed.png", width: 1600, height: 800, alt: "Booth, an orange cat, with the surgery fund total: $3,400" }],
         url: "https://hollyngrade.com.com/booth",
     },
     twitter: {
         card: "summary_large_image",
-        images: ["https://hollyngrade.com/booth/Booth/Discord_Embed.png"],
+        images: ["https://hollyngrade.com/booth/Booth_Discord_Embed.png"],
     },
 };
 
