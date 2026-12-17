@@ -150,6 +150,7 @@ html.booth .nav-inner {
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--bp-muted);
+    text-wrap: pretty;
 }
 
 .booth-promo__info-value {

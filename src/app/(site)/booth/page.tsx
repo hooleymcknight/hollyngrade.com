@@ -15,6 +15,7 @@ export interface BoothPromoProps {
     fundAmount?: string;
     surgeryLabel?: string;
     surgeryDate?: string;
+    surgeryFootnote?: string;
     streamLabel?: string;
     streamDate?: string;
     streamTime?: string;
@@ -55,13 +56,14 @@ export function BoothPromo({
     headingLead = "Help",
     headingName = "Booth",
     subheading = "Surgery fundraiser",
-    story = "Booth, my 10 y/o baby boo boo (cat), has melanoma. We caught it early and his prognosis is good, he just needs surgery. I was laid off in October and can't cover it alone.",
+    story = "Booth, my 10 y/o baby boo boo (cat), had melanoma. I caught it early, and his surgery went well. He's home and eating. I was laid off in October and can't cover the cost alone, so I'm doing some fundraising to get it covered. We're about halfway to the goal. Thank you to everyone who has helped!",
     fundLabel = "Surgery fund",
     fundAmount = "$3,400",
-    surgeryLabel = "Surgery day",
-    surgeryDate = "Fri, Dec 11",
-    streamLabel = "Stream · all day",
-    streamDate = "Thu, Dec 10",
+    surgeryLabel = "This Friday · all\u00A0day",
+    surgeryDate = "Fri, Dec 18",
+    surgeryFootnote = "11 AM PST",
+    streamLabel = "Last Fundraiser",
+    streamDate = "Fri, Jan 15",
     streamTime = "11 AM PST",
     siteName = "hollyngrade",
     twitchUrl = "https://twitch.tv/hollyngrade",
@@ -94,7 +96,10 @@ export function BoothPromo({
                     <div className="booth-promo__info-row">
                         <div className="booth-promo__info-card">
                             <div className="booth-promo__info-label">{surgeryLabel}</div>
-                            <div className="booth-promo__info-value">{surgeryDate}</div>
+                            <div className="booth-promo__info-value-row">
+                                <div className="booth-promo__info-value">{surgeryDate}</div>
+                                <div className="booth-promo__info-time">{surgeryFootnote}</div>
+                            </div>
                         </div>
                         <div className="booth-promo__info-card">
                             <div className="booth-promo__info-label">{streamLabel}</div>
