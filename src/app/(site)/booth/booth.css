@@ -261,6 +261,37 @@ html.booth .nav-inner {
     line-height: 1;
     font-weight: 800;
     letter-spacing: -0.03em;
+    display: inline;
+}
+
+.booth-promo__fund-amount-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 10px;
+}
+
+.booth-promo__fund-raised {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+    display: inline;
+}
+
+.booth-promo__fund-bar {
+    height: 18px;
+    margin-top: 14px;
+    border-radius: 999px;
+    background: rgba(13, 8, 32, 0.28);
+    overflow: hidden;
+}
+
+.booth-promo__fund-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--bp-ink);
 }
 
 
@@ -363,6 +394,10 @@ html.booth .nav-inner {
 
     .booth-promo__fund-amount {
         font-size: 68px;
+    }
+
+    .booth-promo__fund-raised {
+        font-size: 32px;
     }
 }
 
@@ -497,5 +532,14 @@ html.booth .nav-inner {
 
     .booth-promo__fund-amount {
         font-size: 48px;
+    }
+
+        .booth-promo__fund-raised {
+        font-size: 22px;
+    }
+
+    .booth-promo__fund-bar {
+        height: 12px;
+        margin-top: 10px;
     }
 }

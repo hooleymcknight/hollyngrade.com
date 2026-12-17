@@ -13,6 +13,8 @@ export interface BoothPromoProps {
     story?: string;
     fundLabel?: string;
     fundAmount?: string;
+    fundRaised?: string;
+    fundPercent?: number;
     surgeryLabel?: string;
     surgeryDate?: string;
     surgeryFootnote?: string;
@@ -59,6 +61,8 @@ export function BoothPromo({
     story = "Booth, my 10 y/o baby boo boo (cat), had melanoma. I caught it early, and his surgery went well. He's home and eating. I was laid off in October and can't cover the cost alone, so I'm doing some fundraising to get it covered. We're about halfway to the goal. Thank you to everyone who has helped!",
     fundLabel = "Surgery fund",
     fundAmount = "$3,400",
+    fundRaised = "$1,630",
+    fundPercent = 48,
     surgeryLabel = "This Friday · all\u00A0day",
     surgeryDate = "Fri, Dec 18",
     surgeryFootnote = "11 AM PST",
@@ -132,7 +136,20 @@ export function BoothPromo({
                     <div className="booth-promo__photo-tint" />
                     <div className="booth-promo__fund">
                         <div className="booth-promo__fund-label">{fundLabel}</div>
-                        <div className="booth-promo__fund-amount">{fundAmount}</div>
+                        <div className="booth-promo__fund-amount-row">
+                            <div className="booth-promo__fund-raised">{fundRaised}/</div>
+                            <div className="booth-promo__fund-amount">{fundAmount}</div>
+                        </div>
+                        <div
+                            className="booth-promo__fund-bar"
+                            role="progressbar"
+                            aria-label="Surgery fund progress"
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={fundPercent}
+                        >
+                            <div className="booth-promo__fund-bar-fill" style={{ width: `${fundPercent}%` }} />
+                        </div>
                     </div>
                 </div>
             </div>
