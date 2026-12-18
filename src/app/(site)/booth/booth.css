@@ -123,6 +123,10 @@ html.booth .nav-inner {
     color: var(--bp-body);
     margin-bottom: 30px;
     text-wrap: pretty;
+
+    &.w-full {
+        max-width: unset;
+    }
 }
 
 /* ---------- Date cards ---------- */
@@ -161,6 +165,7 @@ html.booth .nav-inner {
 
 .booth-promo__info-value-row {
     display: flex;
+    flex-direction: column;
     align-items: baseline;
     gap: 14px;
     white-space: nowrap;

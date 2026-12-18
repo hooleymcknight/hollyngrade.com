@@ -10,6 +10,7 @@ export interface BoothPromoProps {
     headingLead?: string;
     headingName?: string;
     subheading?: string;
+    summary?: string;
     story?: string;
     fundLabel?: string;
     fundAmount?: string;
@@ -32,13 +33,13 @@ export interface BoothPromoProps {
 export const metadata: Metadata = {
     metadataBase: new URL("https://hollyngrade.com"),
     title: "Help Booth",
-    description: "Booth has had to have a possibly dangerous melanoma removed. Donate to help cover surgery costs.",
+    description: "Booth's melanoma was removed, but the pathology came back malignant. Donate to help cover his surgery and care.",
     openGraph: {
         "type": "website",
         title: "Help Booth",
-        description: "Booth has had to have a possibly dangerous melanoma removed. Donate to help cover surgery costs.",
+        description: "Booth's melanoma was removed, but the pathology came back malignant. Donate to help cover his surgery and care.",
         images: [{ url: "https://hollyngrade.com/booth/Booth_Discord_Embed.png", width: 1600, height: 800, alt: "Booth, an orange cat, with the surgery fund total: $3,400" }],
-        url: "https://hollyngrade.com.com/booth",
+        url: "https://hollyngrade.com/booth",
     },
     twitter: {
         card: "summary_large_image",
@@ -51,18 +52,19 @@ export const viewport: Viewport = {
 }
 
 // ---------- Component ----------
-export function BoothPromo({
+export default function BoothPromo({
     photoSrc = "./booth/images/booth_1920x1080_color-overlay.jpg",
     photoAlt = "Booth, a fluffy orange and white cat, resting on the carpet",
     eyebrow = "Fundraiser stream",
     headingLead = "Help",
     headingName = "Booth",
     subheading = "Surgery fundraiser",
-    story = "Booth, my 10 y/o baby boo boo (cat), had melanoma. I caught it early, and his surgery went well. He's home and eating. I was laid off in October and can't cover the cost alone, so I'm doing some fundraising to get it covered. We're about halfway to the goal. Thank you to everyone who has helped!",
+    summary = "Booth's melanoma was removed with clean margins, but the pathology came back malignant (high grade). He sees an oncologist in about two weeks, and what we do from here matters. Donations are still needed for his care.",
+    story = "The pathology report came back malignant (high-grade cutaneous melanoma). The whole mass was removed with clean margins and his lymph nodes looked healthy. The report cites a study of cats with high-grade melanoma: median survival 90 days, average 131 days. Those are group numbers, not a prediction for Booth, and his vet says to be wary of them. He sees an oncologist in about two weeks. What we do from here matters a lot. I was laid off in October and can't cover this alone. We're about halfway to the surgery goal. Thank you to everyone who has helped!",
     fundLabel = "Surgery fund",
     fundAmount = "$3,400",
-    fundRaised = "$1,630",
-    fundPercent = 48,
+    fundRaised = "$1,650",
+    fundPercent = 49,
     surgeryLabel = "This Friday · all\u00A0day",
     surgeryDate = "Fri, Dec 18",
     surgeryFootnote = "11 AM PST",
@@ -95,7 +97,7 @@ export function BoothPromo({
                         <div className="booth-promo__subheading">{subheading}</div>
                     </div>
 
-                    <div className="booth-promo__story">{story}</div>
+                    <div className="booth-promo__story">{summary}</div>
 
                     <div className="booth-promo__info-row">
                         <div className="booth-promo__info-card">
@@ -153,22 +155,13 @@ export function BoothPromo({
                     </div>
                 </div>
             </div>
+
+            <div className="booth-promo__main">
+                <div className="booth-promo__hero">
+                    <h2 className="mb-8">More of the story</h2>
+                    <div className="booth-promo__story w-full">{story}</div>
+                </div>
+            </div>
         </div>
     );
 }
-
-export default BoothPromo;
-
-/*
-  Usage:
-
-    import BoothPromo from "./BoothPromo";
-    import boothPhoto from "./booth.jpg";
-
-    <BoothPromo photoSrc={boothPhoto} />
-
-  Needs Inter loaded once in your app, e.g. in index.html:
-
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
-*/
