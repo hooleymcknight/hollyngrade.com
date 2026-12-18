@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // ---- Settings you can tweak ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
 const POLL_MS: number = 5000; // how often to check for new donations
-const SHOW_MS: number = 9000; // how long each alert stays up
+const SHOW_MS: number = 7000; // how long each alert stays up
 const GAP_MS: number = 1000; // pause between back-to-back alerts
 const MAX_NOTE_CHARS: number = 200;
 // --------------------------------
