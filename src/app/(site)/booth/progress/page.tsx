@@ -36,7 +36,6 @@ export default function ProgressPage(): React.ReactElement {
         if (!res.ok) return;
         const data: DonationsResponse = await res.json();
         const list: Donation[] = data.donations ?? [];
-        console.log(list);
         const start: number = new Date(START_TIME).getTime();
         const added: number = list
           .filter((d: Donation) => new Date(d.time).getTime() > start)
