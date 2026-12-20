@@ -67,7 +67,7 @@ export default function BoothPromo({
     fundPercent = 49,
     surgeryLabel = "Always Open",
     surgeryDate = "Donations",
-    surgeryFootnote = "Click Donate below",
+    surgeryFootnote = "Any time, any amount",
     streamLabel = "Last Fundraiser",
     streamDate = "Fri, Jan 15",
     streamTime = "11 AM PST",
