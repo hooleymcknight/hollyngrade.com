@@ -60,7 +60,7 @@ export default function ProjiProgressPage(): React.ReactElement {
         href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
         rel="stylesheet"
       />
-      <div className="main-container">
+      <div className="main-container proji-progbar">
         <div className="goal">
           <div className="goal-head">
             <span className="goal-title">{TITLE}</span>
