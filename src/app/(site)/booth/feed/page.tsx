@@ -76,17 +76,18 @@ function BoothFeedInner(): React.JSX.Element {
             {current && (
                 <div
                     style={{
+                        position: 'relative',
                         opacity: visible ? 1 : 0,
                         transition: `opacity ${FADE_MS}ms`,
                         border: feedStyle?.border ??  "none",
                         background: feedStyle?.matColor ?? 'white',
                         padding: feedStyle?.matSize ?? 8,
-                        borderRadius: feedStyle?.borderRadius ?? ''
+                        borderRadius: feedStyle?.borderRadius ?? '',
                     }}
                 >
                     {feedStyle?.topBar ? feedStyle.topBar : null}
                     <img
-                        src={`/api/booth/pics/${photo}`}
+                        src={`/api/booth/pics/${current}`}
                         alt="Booth"
                         style={{ maxWidth: "60vw", maxHeight: "60vh", display: "block", border: feedStyle?.imgBorder ?? '', }}
                     />
