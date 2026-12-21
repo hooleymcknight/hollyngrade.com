@@ -103,7 +103,7 @@ export default function AlertsPage(): React.ReactElement {
   return (
     <>
       {/* Keep the page transparent so OBS shows only the alert */}
-      <style>{'html, body { background: transparent !important; }'}</style>
+      <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
       <main className="flex min-h-screen items-center justify-center">
         {current && (
           <div className="flex max-w-xl flex-col items-center gap-4 text-center">

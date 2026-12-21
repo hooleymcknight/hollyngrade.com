@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { signIn, signOut } from "next-auth/react";
+import { signIn } from "next-auth/react";
 import { authOptions } from "@/lib/auth";
 import BoothUpload from "./boothUpload";
 import NoUpload from "./noUploadForYou";

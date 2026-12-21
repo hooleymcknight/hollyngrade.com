@@ -3,8 +3,8 @@ import { Bricolage_Grotesque, Literata, Saira_Stencil, Saira_Semi_Condensed } fr
 import "./globals.css";
 import "./site.css";
 import "./(site)/styles/navigation.css";
-import Link from "next/link";
 import PathFlags from "./(site)/components/pathFlags";
+import Nav from "./(site)/components/navigation/nav";
 
 const bricolage = Bricolage_Grotesque({
     variable: "--font-bricolage",
@@ -52,21 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
             <body className="min-h-full flex flex-col nebula">
                 <PathFlags />
-                <nav>
-                    <div className="nav-inner">
-                        <a className="site-name" href="/">hollyngrade</a>
-                        <div className="nav-links-container">
-                            <ul>
-                                <li><Link className="coming-soon" href="/garden">Garden</Link></li>
-                                <li><Link className="coming-soon" href="/koda-and-chasm">Koda + Chasm</Link></li>
-                                <li><Link href="/booth">Booth</Link></li>
-                                {/* <li><Link href="/az-gauntlet">A-Z</Link></li> */}
-                                {/* <li><Link href="/events">Events</Link></li> */}
-                                <li className="booth-page-nav text-right" style={{ display: 'none' }}><Link href="https://twitch.tv/hollyngrade">twitch.tv/hollyngrade</Link></li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
+                <Nav />
                 {children}
             </body>
         </html>
