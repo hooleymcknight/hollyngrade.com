@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                                 <li><Link href="/booth">Booth</Link></li>
                                 {/* <li><Link href="/az-gauntlet">A-Z</Link></li> */}
                                 {/* <li><Link href="/events">Events</Link></li> */}
-                                <li className="booth-page-nav" style={{ display: 'none' }}><Link href="https://twitch.tv/hollyngrade">twitch.tv/hollyngrade</Link></li>
+                                <li className="booth-page-nav text-left" style={{ display: 'none' }}><Link href="https://twitch.tv/hollyngrade">twitch.tv/hollyngrade</Link></li>
                             </ul>
                         </div>
                     </div>

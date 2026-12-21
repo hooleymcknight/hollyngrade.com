@@ -62,7 +62,7 @@ export default function BoothPromo({
     subheading = "Surgery fundraiser",
     summary = "Booth's melanoma was removed with clean margins, but the pathology came back malignant (high grade). He sees an oncologist in about two weeks, and what we do from here matters. Donations are still needed for his care.",
     story = "The pathology report came back malignant (high-grade cutaneous melanoma). The whole mass was removed with clean margins and his lymph nodes looked healthy. The report cites a study of cats with high-grade melanoma: median survival 90 days, average 131 days. Those are group numbers, not a prediction for Booth, and his vet says to be wary of them. He sees an oncologist in about two weeks. What we do from here matters a lot. I was laid off in October and can't cover this alone. We're about halfway to the surgery goal. Thank you to everyone who has helped!",
-    story2 = "Immunotherapy is available for dogs with melanomas and is sometimes prescribed off label to cats, particularly if they've had their melanoma fully excised already. Immunotherapy is intended to help the body fight off microscopic spread of the cancer. Booth is a great candidate for this. There aren't enough studies to suggest whether this will be successful for him or not, but the risks of this immunotherapy is low for cats, unlike chemotherapy. The cost of this can be up to $5,000 for the first round of shots, then $700-1,200 for semiannual boosters. I'm hopeful that this is a path forward for Booth. His prognosis remains unclear due to the lack of research on cats with melanoma, but we can choose to hold onto hope with this path for him.",
+    story2 = "Immunotherapy is available for dogs with melanomas and is sometimes prescribed off label to cats, particularly if they've had their melanoma fully excised already. Immunotherapy is intended to help the body fight off microscopic spread of the cancer. Booth is a great candidate for this. There aren't enough studies to suggest whether this will be successful for him or not, but the risks of this immunotherapy is low for cats, unlike chemotherapy. The cost of this can be up to $5,000 for the first round of shots, then $700-1,200 for semiannual boosters. At present, I'm not concerned with these future costs yet, just the surgery. I'm hopeful that this is a path forward for Booth. His prognosis remains unclear due to the lack of research on cats with melanoma, but we can choose to hold onto hope with this path for him.",
     fundLabel = "Surgery fund",
     fundAmount = "$3,400",
     fundRaised = "$1,650",
@@ -163,7 +163,7 @@ export default function BoothPromo({
                     <h2 className="mb-8">More of the story</h2>
                     <div className="booth-promo__story w-full">{story}</div>
 
-                  <h2 className="mb-8">A possible path forward</h2>
+                  <h2 className="mt-10 mb-8">A possible path forward</h2>
                     <div className="booth-promo__story w-full">{story2}</div>
                 </div>
             </div>
