@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 const HOLD_MS: number = 10000; // how long pic stays
 const FADE_MS: number = 600; // fade time
@@ -72,7 +71,7 @@ export default function BoothOverlay(): React.JSX.Element {
                         padding: 8,
                     }}
                 >
-                    <Image
+                    <img
                         src={`/api/booth/pics/${current}`}
                         alt="Booth"
                         style={{ maxWidth: "60vw", maxHeight: "60vh", display: "block" }}
