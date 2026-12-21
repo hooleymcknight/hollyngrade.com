@@ -4,6 +4,8 @@ import { authOptions } from "@/lib/auth";
 import BoothUpload from "./boothUpload";
 import NoUpload from "./noUploadForYou";
 
+import "./upload.css";
+
 export default async function Page() {
     const session = await getServerSession(authOptions);
 
@@ -14,9 +16,7 @@ export default async function Page() {
     }
     else {
         signIn("twitch", { callbackUrl: '/booth/upload' });
-        return (
-            <NoUpload />
-        )
+        return <NoUpload />
     }
 
     return (

@@ -1,0 +1,85 @@
+.booth-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.booth-upload input::file-selector-button,
+.booth-upload button {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--coral-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.booth-upload input::file-selector-button {
+  margin-right: 0.75rem;
+  background: transparent;
+  color: var(--coral-accent);
+}
+
+.booth-upload button {
+  background: var(--coral-accent);
+  color: #1a0a10;
+  font-weight: 600;
+}
+
+.booth-upload button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.booth-upload p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* TWITCH BTN REPEATS */
+
+.twitch-btn {
+    border: 1px solid var(--az-accent);
+    background: var(--az-accent);
+    color: #241014;
+    border-radius: 30px;
+    padding: 4px 12px;
+    font-weight: bold;
+    padding-block: 12px;
+    display: flex;
+    align-items: center;
+    padding-inline: 20px;
+}
+
+.twitch-btn.twitch-signin {
+    margin-bottom: 0;
+    margin-top: 8px;
+
+    path {
+        fill: #241014;
+    }
+
+    &:hover path {
+        fill: #fff;
+    }
+}
+
+.twitch-btn:hover,
+.twitch-btn:focus-visible {
+    /* border-color: #fff; */
+    background-color: var(--hollyngrade-red);
+    color: #fff;
+    text-decoration: none;
+}
+
+.twitch-btn:hover svg,
+.twitch-btn:focus-visible svg {
+    stroke: #fff;
+}
+
+@media (min-width: 40rem) {
+    .twitch-btn.twitch-signin {
+        margin: 0;
+    }
+}

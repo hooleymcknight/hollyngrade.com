@@ -1,5 +1,4 @@
 'use client';
-import Image from "next/image";
 import BentoBoxCompartment from "@/app/(site)/components/bentoBoxCompartment";
 import { useState } from "react";
 
@@ -36,7 +35,7 @@ export default function BoothUpload(): React.JSX.Element {
 
             <BentoBoxCompartment startCol={2} endCol={4} startRow={1} endRow={1}>
                 <h1 className="bento-eyebrow">Upload Booth Pics</h1>
-                <form onSubmit={handleSubmit}>
+                <form className="booth-upload" onSubmit={handleSubmit}>
                     <input
                         name="booth-pic"
                         type="file"

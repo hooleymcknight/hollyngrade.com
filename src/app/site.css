@@ -11,6 +11,15 @@
     --bento-edge: rgba(255, 255, 235, 0.16);
 
     --max-page-width: 1360px;
+
+    --az-accent: #F2A93B;
+    --cream-color: #f7e9e0;
+    --dark-cream: #CBB8B0;
+    --lavender: #CDB4F0;
+    --dark-lavender: #bb92f4;
+    --bg-lavender: #9d6ede;
+
+    --coral-accent: #ff6b6b;
 }
 
 html {
