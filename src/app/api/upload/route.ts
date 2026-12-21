@@ -3,6 +3,7 @@ import path from "node:path";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { randomUUID } from "node:crypto";
+import { boothEvents } from "@/lib/boothEvents";
 
 const ACCEPTED_FILE_TYPES: string[] = ["image/jpeg", "image/png", "image/webp"];
 const MAX_FILE_SIZE: number = 10 * 1024 * 1024; // 10 MB in bytes
@@ -38,6 +39,7 @@ export async function POST(req: Request): Promise<Response> {
     const bytes: ArrayBuffer = await boothPic.arrayBuffer();
     await writeFile(path.join(uploadDir, fileName), Buffer.from(bytes));
     console.log(path.join(uploadDir, fileName))
+    boothEvents.emit("photo", { fileName });
 
     return new Response("ok");
 }
