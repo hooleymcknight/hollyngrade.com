@@ -1,8 +1,8 @@
 'use client';
-
 import { useEffect, useRef, useState } from 'react';
+import "@/../../public/booth/styles/videovomit.css";
 
-// ---- Settings you can tweak ----
+// ---- constants ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
 const POLL_MS: number = 5000; // how often to check for new donations
 const SHOW_MS: number = 7000; // how long each alert stays up
@@ -106,7 +106,7 @@ export default function AlertsPage(): React.ReactElement {
       <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
       <main className="flex min-h-screen items-center justify-center">
         {current && (
-          <div className="flex max-w-xl flex-col items-center gap-4 text-center">
+          <div className="vvtv flex max-w-xl flex-col items-center gap-4 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={ALERT_GIF} alt="" className="max-h-64" />
             <div className="text-5xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">

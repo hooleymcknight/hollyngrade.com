@@ -32,8 +32,20 @@ function DbdMenu(): React.ReactElement {
 
                     {/* DBD MENU */}
                     <div className="menu-row">
+                        <span className="dollars">$1 ·&nbsp;</span>
+                        <span className="meal">Guess the killer for the next match</span>
+                    </div>
+                    <div className="menu-row">
+                        <span className="dollars">$3 ·&nbsp;</span>
+                        <span className="meal">Play perkless</span>
+                    </div>
+                    <div className="menu-row">
                         <span className="dollars">$3 ·&nbsp;</span>
                         <span className="meal">Pick my item + add-ons</span>
+                    </div>
+                    <div className="menu-row">
+                        <span className="dollars">$5 ·&nbsp;</span>
+                        <span className="meal">Reverse headphones</span>
                     </div>
                     <div className="menu-row">
                         <span className="dollars">$5 ·&nbsp;</span>
@@ -50,8 +62,16 @@ function DbdMenu(): React.ReactElement {
                         <span className="meal">Brightness cranked up&nbsp;or&nbsp;down</span>
                     </div>
                     <div className="menu-row">
+                        <span className="dollars">$10 ·&nbsp;</span>
+                        <span className="meal">No audio</span>
+                    </div>
+                    <div className="menu-row">
                         <span className="dollars">$15 ·&nbsp;</span>
                         <span className="meal">Crouch only for 1 match. <span className="side-dish">&nbsp;&nbsp;+$2 for no Urban&nbsp;Evasion</span></span>
+                    </div>
+                    <div className="menu-row">
+                        <span className="dollars">$15 ·&nbsp;</span>
+                        <span className="meal">Play blindfolded</span>
                     </div>
 
                 </Marquee>
