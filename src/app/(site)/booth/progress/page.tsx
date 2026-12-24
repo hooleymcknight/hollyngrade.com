@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from "next/navigation";
 import LookUpStyle from "@/lib/streamStyles";
+import { Suspense } from 'react';
 
 import "./progbar.css";
 
@@ -29,7 +30,7 @@ const fmt: Intl.NumberFormat = new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 2,
 });
 
-export default function ProgressPage(): React.ReactElement {
+function ProgressPage(): React.ReactElement {
     const [total, setTotal] = useState<number>(BASE_AMOUNT);
 
     const params = useSearchParams();
@@ -62,11 +63,6 @@ export default function ProgressPage(): React.ReactElement {
 
     return (
         <>
-            <link
-                href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
-                rel="stylesheet"
-            />
-            <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
             { stream ? 
                 <link href={"/booth/styles/" + stream + ".css"} rel="stylesheet" />
             : null }
@@ -90,4 +86,19 @@ export default function ProgressPage(): React.ReactElement {
             </div>
         </>
     );
+}
+
+export default function ProgressBar() {
+    return (
+        <>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
+                rel="stylesheet"
+            />
+            <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
+            <Suspense>
+                <ProgressPage />
+            </Suspense>
+        </>
+    )
 }

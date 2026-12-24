@@ -38,7 +38,6 @@ export async function POST(req: Request): Promise<Response> {
     await mkdir(uploadDir, { recursive: true });
     const bytes: ArrayBuffer = await boothPic.arrayBuffer();
     await writeFile(path.join(uploadDir, fileName), Buffer.from(bytes));
-    console.log(path.join(uploadDir, fileName))
     boothEvents.emit("photo", { fileName });
 
     return new Response("ok");
