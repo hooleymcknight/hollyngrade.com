@@ -1,0 +1,45 @@
+.marquee {
+    overflow: hidden;
+    background: rgba(14, 8, 26, 0.95);
+    /* border: 6px dotted #ffb38a; /* "bulbs" */
+    border-radius: 12px;
+    padding: 12px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    /* animation: marquee-scroll 20s linear infinite; */
+    align-items: center;
+}
+
+.marquee-track ul {
+    --gap: 3rem;
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 var(--gap) 0 0; /* match the gap so the loop doesn't jump */
+    list-style: none;
+    white-space: nowrap;
+    color: #ddabed;
+    font-weight: bold;
+    text-shadow: 0 0 8px #a855f7;
+    font-family: Inter, system-ui, sans-serif;
+    animation: marquee-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+@keyframes marquee-scroll {
+    /* from {
+        transform: translateX(60%);
+    } */
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
