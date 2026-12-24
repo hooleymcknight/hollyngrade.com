@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Help Booth - DBD Menu</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --page-bg: #0a0612;
+                --glass: rgba(14, 8, 26, 0.78);
+                --border: rgba(255, 255, 255, 0.12);
+                --purple: #a855f7;
+                --blue: #6b8cf5;
+                --purple-text: #b57bff;
+                --blue-text: #8fa8ff;
+                --ink: #0d0820;
+                --gradient: linear-gradient(135deg, var(--purple), var(--blue));
+            }
+
+            html, body { margin: 0; background: #000; }
+            body { padding: 20px; }
+            * { box-sizing: border-box; }
+
+
+            /* @page { margin: 0.5in; } */
+            /* @media print { 
+                @page { margin: 0; size: 900px 910px; }
+                html, body { margin:0px; padding:0px; background:transparent; }
+                body { padding-top: 10px; display:flex; align-items: center; justify-content: center; }
+                .embed { width: 880px; height: 890px; }
+            } */
+            
+            .embed {
+                position: relative;
+                max-width: 880px;
+                /* max-height: 890px; */
+                /* padding: 48px; */
+                display: flex;
+                gap: 24px;
+                overflow: hidden;
+                font-family: Inter, system-ui, sans-serif;
+                color: #fff;
+                /* background:
+                    radial-gradient(800px 600px at 8% 0%, rgba(168, 85, 247, 0.38), rgba(168, 85, 247, 0) 70%),
+                    radial-gradient(900px 700px at 100% 100%, rgba(96, 140, 255, 0.34), rgba(96, 140, 255, 0) 70%),
+                    var(--page-bg); */
+            }
+
+            /* ---------- Left card ---------- */
+            .card {
+                max-width: 880px;
+                flex: 1;
+                min-width: 0;
+                padding: 56px 36px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 64px;
+
+                border-radius: 28px;
+                background: rgba(14, 8, 26, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+            }
+            .heading { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+            .title { font-size: 95px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+            .title span { color: var(--purple-text); }
+            .subtitle { font-size: 42px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; color: var(--blue-text); text-wrap: balanced; max-width: 75%; }
+
+            .buttons { display: flex; flex-direction: column; gap: 18px; }
+            .btn {
+                height: 104px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 999px;
+                font-size: 48px;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+            }
+            .btn-fill { background: var(--gradient); color: var(--ink); }
+            .btn-outline { background: rgba(168, 85, 247, 0.14); border: 2px solid var(--purple-text); color: #fff; }
+
+            /* ---------- Menu in divs ---------- */
+
+            b { font-weight: 900; }
+
+            .menu-content {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .menu-row {
+                margin-bottom: 14px;
+                font-size: 36px;
+                padding: 12px 28px;
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row-reverse;
+                align-items: center;
+                border-radius: 35px;
+            }
+
+            .menu-row:nth-child(2n + 1) {
+                background: var(--gradient); color: var(--ink);
+            }
+
+            .menu-row:nth-child(2n) {
+                background: rgba(168, 85, 247, 0.14);
+                border: 2px solid var(--purple-text);
+                color: #fff;
+            }
+
+            .meal {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .dollars {
+                margin-left: 20px;
+            }
+
+            .side-dish {
+                font-size: 20px;
+            }
+
+            /* ---------- table!!!!!!!!!!! ---------- */
+
+            table {
+                border: 1px solid rgba(255, 255, 255, 0.12);
+            }
+
+            tr:nth-child(2n) {
+                border-radius: 28px;
+                background: var(--gradient); color: var(--ink);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="embed">
+            <div class="card">
+                <div class="heading">
+                    <div class="title">Sabotage Hollyn. <span>Help Booth.</span></div>
+                    <!-- <div class="subtitle">Write your sabotage selection in the comment of your PayPal donation.</div> -->
+                    <div class="subtitle">Donate on PayPal and leave your pick in the note.</div>
+                </div>
+
+                <div class="menu-content">
+                    <div class="menu-row">
+                        <span class="dollars">$3</span>
+                        <span class="meal">Pick my item + add-ons</span>
+                    </div>
+                    <div class="menu-row">
+                        <span class="dollars">$5</span>
+                        <!-- <span class="meal">I must always&nbsp;unhook <span class="side-dish">Mandatory hero.</span></span> -->
+                         <span class="meal">I must always go for&nbsp;unhook</span>
+                    </div>
+                    <div class="menu-row">
+                        <span class="dollars">$7</span>
+                        <span class="meal">No pallets for hollyn! <span class="side-dish"><u>DOUBLE</u> it to board up the&nbsp;windows&nbsp;too</span></span>
+                    </div>
+                    <div class="menu-row">
+                        <span class="dollars">$10</span>
+                        <!-- <span class="meal"><span><span style="font-variant-caps: small-caps; font-size: 24px;">Mandatory Hero:</span> I must always unhook</span></span> -->
+                        <span class="meal">Brightness cranked up&nbsp;or&nbsp;down</span>
+                    </div>
+                    <div class="menu-row">
+                        <span class="dollars">$15</span>
+                        <span class="meal">Crouch only, the whole. match. <span class="side-dish">+$2 for no Urban&nbsp;Evasion&nbsp;either</span></span>
+                    </div>
+                </div>
+
+                <!-- <div class="buttons">
+                    <div class="btn btn-fill">ttv/hollyngrade</div>
+                    <div class="btn btn-outline">!donate</div>
+                </div> -->
+
+                <!-- <table>
+                    <tbody>
+                        <tr>
+                            <td>$3</td>
+                            <td>Pick my item + add-ons</td>
+                        </tr>
+                        <tr>
+                            <td>$5</td>
+                            <td>Brightness cranked all the way up or down</td>
+                        </tr>
+                        <tr>
+                            <td>$7</td>
+                            <td>No pallets for hollyn</td>
+                        </tr>
+                        <tr>
+                            <td>$10</td>
+                            <td>Mandatory hero: I must always unhook</td>
+                        </tr>
+                        <tr>
+                            <td>$15</td>
+                            <td>Crouch only, the whole. match.</td>
+                        </tr>
+                    </tbody>
+                </table> -->
+            </div>
+
+        </div>
+    </body>
+</html>
