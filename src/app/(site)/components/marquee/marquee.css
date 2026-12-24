@@ -23,7 +23,7 @@
     font-weight: bold;
     text-shadow: 0 0 8px #a855f7;
     font-family: Inter, system-ui, sans-serif;
-    animation: marquee-scroll 30s linear infinite;
+    animation: marquee-scroll 40s linear infinite;
     will-change: transform;
 }
 
