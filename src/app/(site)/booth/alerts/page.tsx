@@ -5,8 +5,6 @@ import { Suspense } from 'react';
 
 import "../../../../../public/booth/styles/videovomit.css";
 
-const ding = new Audio('./twitchHudDing.mp3');
-
 // ---- constants ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
 const POLL_MS: number = 5000; // how often to check for new donations
@@ -33,6 +31,7 @@ const money: Intl.NumberFormat = new Intl.NumberFormat('en-US', {
 
 function Alert(): React.ReactElement {
     const [current, setCurrent] = useState<Donation | null>(null);
+    const ding = useRef<HTMLAudioElement | null>(null);
 
     const seen = useRef<Set<string>>(new Set());
     const queue = useRef<Donation[]>([]);
@@ -40,7 +39,7 @@ function Alert(): React.ReactElement {
     const initialized = useRef<boolean>(false);
 
     const params = useSearchParams();
-    const showMs: number = Number(params.get('hold-alert')) ?? SHOW_MS;
+    const showMs: number = Number(params.get('hold-alert') ?? SHOW_MS);
 
     function showNext(): void {
         if (showing.current) return;
@@ -48,10 +47,10 @@ function Alert(): React.ReactElement {
         if (!next) return;
 
         showing.current = true;
-        ding.currentTime = 0;
-        ding.play().then(() => {
-            // yay
-        }).catch(err => console.error(err));
+        if (ding.current) {
+            ding.current.currentTime = 0;
+            ding.current.play().catch(err => console.error(err));
+        }
         setCurrent(next);
 
         setTimeout(() => {
@@ -69,6 +68,9 @@ function Alert(): React.ReactElement {
     }
 
     useEffect(() => {
+        // made here because Audio only exists in the browser
+        ding.current = new Audio('/twitchHudDing.mp3');
+
         // Test mode: open /booth/alerts?test in a browser to see a fake alert
         if (new URLSearchParams(window.location.search).has('test')) {
             enqueue({
