@@ -1,11 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from "next/navigation";
+import { Suspense } from 'react';
+
 import "../../../../../public/booth/styles/videovomit.css";
 
 // ---- constants ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
 const POLL_MS: number = 5000; // how often to check for new donations
-const SHOW_MS: number = 7000; // how long each alert stays up
+const SHOW_MS: number = 12000; // how long each alert stays up
 const GAP_MS: number = 1000; // pause between back-to-back alerts
 const MAX_NOTE_CHARS: number = 200;
 // --------------------------------
@@ -26,13 +29,16 @@ const money: Intl.NumberFormat = new Intl.NumberFormat('en-US', {
   currency: 'USD',
 });
 
-export default function AlertsPage(): React.ReactElement {
-  const [current, setCurrent] = useState<Donation | null>(null);
+function Alert(): React.ReactElement {
+    const [current, setCurrent] = useState<Donation | null>(null);
 
-  const seen = useRef<Set<string>>(new Set());
-  const queue = useRef<Donation[]>([]);
-  const showing = useRef<boolean>(false);
-  const initialized = useRef<boolean>(false);
+    const seen = useRef<Set<string>>(new Set());
+    const queue = useRef<Donation[]>([]);
+    const showing = useRef<boolean>(false);
+    const initialized = useRef<boolean>(false);
+
+    const params = useSearchParams();
+    const showMs: number = Number(params.get('hold-alert')) ?? SHOW_MS;
 
   function showNext(): void {
     if (showing.current) return;
@@ -48,7 +54,7 @@ export default function AlertsPage(): React.ReactElement {
         showing.current = false;
         showNext();
       }, GAP_MS);
-    }, SHOW_MS);
+    }, showMs);
   }
 
   function enqueue(d: Donation): void {
@@ -102,8 +108,6 @@ export default function AlertsPage(): React.ReactElement {
 
   return (
     <>
-      {/* Keep the page transparent so OBS shows only the alert */}
-      <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
       <main className="flex min-h-screen items-center justify-center">
         {current && (
           <div className="vvtv flex max-w-xl flex-col items-center gap-4 text-center">
@@ -122,4 +126,19 @@ export default function AlertsPage(): React.ReactElement {
       </main>
     </>
   );
+}
+
+export default function AlertsPage() {
+    return (
+        <>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
+                rel="stylesheet"
+            />
+            <style>{'html, body { background: transparent !important; } nav { display: none !important; }'}</style>
+            <Suspense>
+                <Alert />
+            </Suspense>
+        </>
+    )
 }

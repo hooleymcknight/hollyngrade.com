@@ -35,7 +35,6 @@ function ProgressPage(): React.ReactElement {
 
     const params = useSearchParams();
     const stream: string | null = params.get('stream');
-    const barStyle = stream ? LookUpStyle(stream, "boothProgBarStyles") : undefined;
 
     useEffect(() => {
         async function poll(): Promise<void> {
