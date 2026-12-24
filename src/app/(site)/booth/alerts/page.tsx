@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import "@/../../public/booth/styles/videovomit.css";
+import "../../../../../public/booth/styles/videovomit.css";
 
 // ---- constants ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
