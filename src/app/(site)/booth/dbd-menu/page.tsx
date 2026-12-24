@@ -31,10 +31,10 @@ function DbdMenu(): React.ReactElement {
                     </div>
 
                     {/* DBD MENU */}
-                    <div className="menu-row">
+                    {/* <div className="menu-row">
                         <span className="dollars">$1 ·&nbsp;</span>
                         <span className="meal">Guess the killer for the next match</span>
-                    </div>
+                    </div> */}
                     <div className="menu-row">
                         <span className="dollars">$3 ·&nbsp;</span>
                         <span className="meal">Play perkless</span>
