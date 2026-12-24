@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 
 import "../../../../../public/booth/styles/videovomit.css";
 
+const ding = new Audio('./twitchHudDing.mp3');
+
 // ---- constants ----
 const ALERT_GIF: string = '/booth/alerts/booth-camera-loop.gif'; // file in /public; swap for your real gif
 const POLL_MS: number = 5000; // how often to check for new donations
@@ -14,19 +16,19 @@ const MAX_NOTE_CHARS: number = 200;
 // --------------------------------
 
 type Donation = {
-  time: string;
-  amount: number;
-  note: string;
-  id: string;
+    time: string;
+    amount: number;
+    note: string;
+    id: string;
 };
 
 type DonationsResponse = {
-  donations?: Donation[];
+    donations?: Donation[];
 };
 
 const money: Intl.NumberFormat = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
+    style: 'currency',
+    currency: 'USD',
 });
 
 function Alert(): React.ReactElement {
@@ -40,92 +42,96 @@ function Alert(): React.ReactElement {
     const params = useSearchParams();
     const showMs: number = Number(params.get('hold-alert')) ?? SHOW_MS;
 
-  function showNext(): void {
-    if (showing.current) return;
-    const next: Donation | undefined = queue.current.shift();
-    if (!next) return;
+    function showNext(): void {
+        if (showing.current) return;
+        const next: Donation | undefined = queue.current.shift();
+        if (!next) return;
 
-    showing.current = true;
-    setCurrent(next);
+        showing.current = true;
+        ding.currentTime = 0;
+        ding.play().then(() => {
+            // yay
+        }).catch(err => console.error(err));
+        setCurrent(next);
 
-    setTimeout(() => {
-      setCurrent(null);
-      setTimeout(() => {
-        showing.current = false;
-        showNext();
-      }, GAP_MS);
-    }, showMs);
-  }
-
-  function enqueue(d: Donation): void {
-    queue.current.push(d);
-    showNext();
-  }
-
-  useEffect(() => {
-    // Test mode: open /booth/alerts?test in a browser to see a fake alert
-    if (new URLSearchParams(window.location.search).has('test')) {
-      enqueue({
-        time: new Date().toISOString(),
-        amount: 5,
-        note: 'This is a test note! Thank you for helping Booth.',
-        id: 'test-' + Date.now(),
-      });
+        setTimeout(() => {
+            setCurrent(null);
+            setTimeout(() => {
+                showing.current = false;
+                showNext();
+            }, GAP_MS);
+        }, showMs);
     }
 
-    async function poll(): Promise<void> {
-      try {
-        const res: Response = await fetch('/api/donations', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data: DonationsResponse = await res.json();
-        const list: Donation[] = data.donations ?? [];
+    function enqueue(d: Donation): void {
+        queue.current.push(d);
+        showNext();
+    }
 
-        if (!initialized.current) {
-          // First successful load: mark everything old as seen, so a refresh never replays
-          list.forEach((d: Donation) => seen.current.add(d.id));
-          initialized.current = true;
-          return;
+    useEffect(() => {
+        // Test mode: open /booth/alerts?test in a browser to see a fake alert
+        if (new URLSearchParams(window.location.search).has('test')) {
+            enqueue({
+                time: new Date().toISOString(),
+                amount: 5,
+                note: 'This is a test note! Thank you for helping Booth.',
+                id: 'test-' + Date.now(),
+            });
         }
 
-        list.forEach((d: Donation) => {
-          if (!seen.current.has(d.id)) {
-            seen.current.add(d.id);
-            enqueue(d);
-          }
-        });
-      } catch {
-        // network blip: just try again next time
-      }
-    }
+        async function poll(): Promise<void> {
+            try {
+                const res: Response = await fetch('/api/donations', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data: DonationsResponse = await res.json();
+                const list: Donation[] = data.donations ?? [];
 
-    poll();
-    const timer: ReturnType<typeof setInterval> = setInterval(poll, POLL_MS);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+                if (!initialized.current) {
+                    // First successful load: mark everything old as seen, so a refresh never replays
+                    list.forEach((d: Donation) => seen.current.add(d.id));
+                    initialized.current = true;
+                    return;
+                }
 
-  const note: string = current ? current.note.slice(0, MAX_NOTE_CHARS) : '';
+                list.forEach((d: Donation) => {
+                    if (!seen.current.has(d.id)) {
+                        seen.current.add(d.id);
+                        enqueue(d);
+                    }
+                });
+            } catch {
+                // network blip: just try again next time
+            }
+        }
 
-  return (
-    <>
-      <main className="flex min-h-screen items-center justify-center">
-        {current && (
-          <div className="vvtv flex max-w-xl flex-col items-center gap-4 text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ALERT_GIF} alt="" className="max-h-64" />
-            <div className="text-5xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-              {money.format(current.amount)}
-            </div>
-            {note && (
-              <div className="text-2xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                {note}
-              </div>
-            )}
-          </div>
-        )}
-      </main>
-    </>
-  );
+        poll();
+        const timer: ReturnType<typeof setInterval> = setInterval(poll, POLL_MS);
+        return () => clearInterval(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const note: string = current ? current.note.slice(0, MAX_NOTE_CHARS) : '';
+
+    return (
+        <>
+            <main className="flex min-h-screen items-center justify-center">
+                {current && (
+                    <div className="vvtv flex max-w-xl flex-col items-center gap-4 text-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={ALERT_GIF} alt="" className="max-h-64" />
+                        <div className="text-5xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                            {money.format(current.amount)}
+                        </div>
+                        {note && (
+                            <div className="text-2xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                                {note}
+                            </div>
+                        )}
+                    </div>
+                )}
+            </main>
+        </>
+    );
 }
 
 export default function AlertsPage() {
