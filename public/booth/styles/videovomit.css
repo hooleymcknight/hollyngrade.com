@@ -1,0 +1,38 @@
+@font-face {
+    font-family: 'MerchantCopy';
+    font-style: normal;
+    font-display: swap;
+    src: url('/booth/styles/MerchantCopy.ttf') format('truetype');
+}
+
+.vvtv-progbar {
+  --vvtv-yellow: #D2B625;
+  --vvtv-green: #6FE250;
+  --vvtv-purple: #2D1865;
+}
+
+[data-stream="videovomit"] {
+    .goal {
+        background: url('/booth/assets/vvtv-bg.png');
+        background-size: cover;
+        border-radius: 8px;
+        font-family: MerchantCopy, Inter, sans-serif;
+    }
+
+    .goal-track, .goal-fill {
+        border-radius: 0;
+    }
+
+    .goal-fill {
+        background: linear-gradient(135deg, #2D1865, #6FE250);
+    }
+
+    .goal-title,
+    .goal-amount {
+        font-size: 26px;
+    }
+
+    #percentage {
+        font-size: 28px;
+    }
+}

@@ -73,7 +73,7 @@ function BoothFeedInner(): React.JSX.Element {
                 background: "transparent",
             }}
         >
-            {current && (
+            {current && feedStyle && (
                 <div
                     style={{
                         position: 'relative',

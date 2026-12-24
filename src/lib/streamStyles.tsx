@@ -1,4 +1,4 @@
-type BoothFeedStyle = {
+export type BoothFeedStyle = {
     borderRadius?: string;
     border?: string;
     matColor?: string;
@@ -7,13 +7,23 @@ type BoothFeedStyle = {
     topBar?: React.JSX.Element;
 }
 
+export type BoothProgBarStyle = {
+    background?: string;
+    borderRadius?: string;
+}
+
 type StyleBundles = {
     boothFeedStyles?: BoothFeedStyle;
+    boothProgBarStyles?: BoothProgBarStyle;
 }
 
 /*
   --proji-blue: #5CE1E6;
   --proji-pink: #FF66C4;
+*/
+
+/*
+  --vvtv-yellow: #D2B625;
 */
 
 const projiWindowTopBar = <div
@@ -53,10 +63,19 @@ const streamStyleLookUp: Record<string, StyleBundles> = {
             imgBorder: '2px solid black',
             topBar: projiWindowTopBar
         }
-    } 
+    },
+    "videovomit": {
+        "boothProgBarStyles": {
+            background: 'url(/booth/assets/vvtv-bg.png) center / cover no-repeat',
+            borderRadius: '8px',
+        }
+    }
 }
 
-export default function LookUpStyle (streamer: string, componentName: keyof StyleBundles): BoothFeedStyle | undefined {
+export default function LookUpStyle<K extends keyof StyleBundles> (
+    streamer: string,
+    componentName: K
+): StyleBundles[K] | undefined {
     if (!Object.hasOwn(streamStyleLookUp, streamer)) return;
     return (streamStyleLookUp[streamer]?.[componentName]);
 }

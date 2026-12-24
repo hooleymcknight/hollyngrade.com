@@ -1,9 +1,8 @@
 'use client';
-
 import { useEffect, useState } from 'react';
 import "./proji-progbar.css";
 
-// ---- Settings you can tweak ----
+// ---- Settings ----
 const TITLE: string = 'Booth surgery fund';
 const GOAL: number = 3400;
 const BASE_AMOUNT: number = 1649.99; // total raised before the Sheet started counting

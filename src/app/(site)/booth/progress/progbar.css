@@ -1,0 +1,64 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+.goal {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 28px 24px;
+  border-radius: 28px;
+  background: rgba(14, 8, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: Inter, system-ui, sans-serif;
+  color: #ffffff;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+
+.goal-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.goal-amount {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.goal-track {
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.goal-fill {
+  height: 100%;
+  width: calc(var(--pct) * 1%);
+  min-width: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a855f7, #6b8cf5);
+  transition: width 0.8s ease;
+  position: relative;
+}
+
+#percentage {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 32px;
+}
