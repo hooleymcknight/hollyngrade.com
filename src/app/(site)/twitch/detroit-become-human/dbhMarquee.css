@@ -1,0 +1,16 @@
+[data-game="detroit-become-human"] .marquee {
+    --darkest-navy: #0B1222;
+    --cyan: #57E5E7;
+
+    background-color: var(--darkest-navy);
+
+    .marquee-track ul {
+        color: #a4d3ff;
+        text-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* .menu-row .status svg {
+        filter: 'drop-shadow(0 0 3px var(--cyan))';
+    } */
+
+}

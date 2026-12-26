@@ -1,0 +1,46 @@
+[
+    {
+        "name": "Connor",
+        "status": "x2"
+    },
+    {
+        "name": "Kara",
+        "status": "alive"
+    },
+    {
+        "name": "Markus",
+        "status": "alive"
+    },
+    {
+        "name": "Alice",
+        "status": "alive"
+    },
+    {
+        "name": "Hank",
+        "status": "alive"
+    },
+    {
+        "name": "Luther",
+        "status": "alive"
+    },
+    {
+        "name": "North",
+        "status": "alive"
+    },
+    {
+        "name": "Josh",
+        "status": "alive"
+    },
+    {
+        "name": "Simon",
+        "status": "alive"
+    },
+    {
+        "name": "Jerry",
+        "status": "alive"
+    },
+    {
+        "name": "Chloe",
+        "status": "alive"
+    }
+]
