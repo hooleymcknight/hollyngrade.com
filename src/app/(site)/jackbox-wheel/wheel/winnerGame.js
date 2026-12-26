@@ -19,12 +19,13 @@ const WinnerGame = (props) => {
 
     return (
       <div
-        className={props.className}
+        className={props.className + " bento-box-compartment"}
         data-declared={props.winningGame.length ? 'true' : 'false'}
         data-declaring={declaring}
       >
         <div className="confetti-container" data-allow-confetti={props.confettiAllowed}></div>
-        <p>{typeof(props.winningGame) === 'string' ? props.winningGame : ''}</p>
+        <p className="winning-game-name">{typeof(props.winningGame) === 'string' ? props.winningGame : ''}</p>
+        <p className="winning-pack">{Number(props.pack) > 0 ? ('Party Pack ' + props.pack) : props.pack}</p>
       </div>
     );
   }

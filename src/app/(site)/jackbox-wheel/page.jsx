@@ -20,6 +20,8 @@ import "./wheel-styles.css";
 const defaultPlayerCount = 4;
 const minWheelSlices = 6;
 
+const getPackByGame = (game) => gamesDataRaw.games.find(x => x.title === game)?.pack;
+
 export default function WheelPage() {
   const gamesData = gamesDataRaw.games;
 
@@ -27,7 +29,7 @@ export default function WheelPage() {
   const [disallowedGames, setDisallowedGames] = useState([]); // these are the games that are MANUALLY toggled. unaffected by filters.
   const [filteredOutGames, setFilteredOutGames] = useState([]);
   const [numberOfPlayers, setNumberOfPlayers] = useState(defaultPlayerCount);
-  const [offAttributes, setOffAttributes] = useState({"pack": [], "category": [], "playStyle": []});
+  const [offAttributes, setOffAttributes] = useState({"pack": [], "category": [], "playStyle": [], "chat_friendly": []});
   const [winningGame, setWinningGame] = useState('');
 
   const [showWheelButton, setShowWheelButton] = useState(false);
@@ -98,29 +100,50 @@ export default function WheelPage() {
       }
     }
     else {
-      // update a reference what we are filtering in or out
+      // update a reference that we are filtering in or out
       // {"pack": [], "category": [], "playStyle": []}
       let newOffAttributes = offAttributes;
 
       // if the attribute is currently filtered out
       if (newOffAttributes[type].filter(x => x.includes(data)).length && dataToggle) {
-        newOffAttributes[type] = newOffAttributes[type].filter(x => !x.includes(data));
+        if (type === 'chat_friendly') {
+            const chatFriendlyData = data?.length ? data : 'no-filter'; // this doesnt work well with null or no-filter. it might now
+            newOffAttributes[type] = newOffAttributes[type].filter(x => !x.includes(chatFriendlyData));
+        }
+        else {
+            newOffAttributes[type] = newOffAttributes[type].filter(x => !x.includes(data));
+        }
+        console.log(newOffAttributes)
         setOffAttributes(newOffAttributes);
       }
       else if (!newOffAttributes[type].filter(x => x.includes(data)).length && !dataToggle) {
-        newOffAttributes[type].push(data);
+        if (type === 'chat_friendly') {
+            const chatFriendlyData = data?.length ? data : 'no-filter'; // this doesnt work well with null or no-filter. it might now
+            newOffAttributes[type].push(chatFriendlyData);
+        }
+        else {
+            newOffAttributes[type].push(data);
+        }
+        console.log(newOffAttributes)
         setOffAttributes(newOffAttributes);
       }
 
+      // this section works with chat friendly
       let relevantFilteredGames;
       if (type === 'pack') {
         relevantFilteredGames = gamesData.filter(x => x[type] == data);
       }
+      else if (type === 'chat_friendly') {
+        const chatFriendlyData = data?.length ? data : 'no-filter'; // this doesnt work well with null or no-filter. it might now
+        relevantFilteredGames = gamesData.filter(x => x[type] == chatFriendlyData);
+      }
       else {
         relevantFilteredGames = gamesData.filter(x => x[type].includes(data));
       }
+      console.log(relevantFilteredGames);
 
-      if (!dataToggle) {
+      // radio buttons will never go through !dataToggle
+      if (!dataToggle) { // I thinkkkk this means "if data value (checked) is false"... not if data "toggle" really exists or not.
         // filter out relevant games (add to from filteredOutGames)
         let newFilteredOutGames = [... new Set(filteredOutGames), ...relevantFilteredGames];
         let shownGames = finalGameSet.filter(x => !newFilteredOutGames.includes(x));
@@ -132,7 +155,7 @@ export default function WheelPage() {
           setFilteredOutGames(newFilteredOutGames);
         }
       }
-      else {
+      else { // all radio buttons will route through here
         // add relevant games back into the mix (remove from filteredOutGames)
         // first we need to find out whatever is filtered OFF
         const filterOptions = Object.keys(offAttributes);
@@ -163,7 +186,7 @@ export default function WheelPage() {
   const resetFilters = () => {
     setFilteredOutGames([]);
     setDisallowedGames([]);
-    setOffAttributes({"pack": [], "category": [], "playStyle": []});
+    setOffAttributes({"pack": [], "category": [], "playStyle": [], "chat_friendly": 'no-filter'});
     setActiveGames(gamesData);
     document.querySelector('input[name="player-count"]').value = defaultPlayerCount;
     setNumberOfPlayers(defaultPlayerCount);
@@ -206,9 +229,6 @@ export default function WheelPage() {
                 <Image src="/coming-soon/garden-cover.jpg" alt="a garden bed with a variety of plants, in the sunlight" width={800} height={600} />
             </div>
         </BentoBoxCompartment> */}
-      <WheelTitle className={'wheel-title'} />
-      <WinnerGame className={'winner-title'} winningGame={winningGame} confettiAllowed={confettiAllowed} />
-      <Wheel activeGames={finalGameSet} setWinningGame={(e) => setWinningGame(e)} /> {/* make sure active games excludes disallowed games */}
 
       <Filters className={'filters'}
         toggleClassName={'filter-toggle'}
@@ -223,6 +243,10 @@ export default function WheelPage() {
         setSliderData={setSliderData}
         resetFilters={resetFilters}
       />
+
+      <WheelTitle className={'wheel-title'} />
+      <WinnerGame className={'winner-title'} winningGame={winningGame} pack={getPackByGame(winningGame)} confettiAllowed={confettiAllowed} />
+      <Wheel activeGames={finalGameSet} setWinningGame={(e) => setWinningGame(e)} /> {/* make sure active games excludes disallowed games */}
 
       <GamesListDesc className={'games-list-desc'} />
       <GamesList className={'games-list'}

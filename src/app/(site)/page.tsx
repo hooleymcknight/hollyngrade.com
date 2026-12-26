@@ -10,7 +10,6 @@ import AzBentoIndex from "@/app/(site)/components/az/bentoAz";
 
 import "@/app/(site)/styles/az.css";
 
-
 export default function Home() {
     const [twitchLive, setTwitchLive] = useState<boolean>(false);
 
